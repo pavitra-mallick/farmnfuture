@@ -1,0 +1,244 @@
+.product-detail-page {
+  padding: 2rem 0 6rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  color: var(--primary-green);
+}
+
+.product-detail-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.product-gallery {
+  position: sticky;
+  top: 100px;
+}
+
+.main-image-container {
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  aspect-ratio: 1 / 1;
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+}
+
+.product-info-detail {
+  padding-top: 1rem;
+}
+
+.category-label {
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.product-title {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.product-tagline-lg {
+  font-size: 1.2rem;
+  color: var(--primary-green);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.price-section {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.price-section .currency {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-top: 4px;
+}
+
+.price-section .amount {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.product-description-lg {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.features-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.check-icon {
+  color: var(--primary-green);
+  flex-shrink: 0;
+}
+
+.ideal-for {
+  padding: 1rem;
+  background-color: var(--secondary-beige);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2rem 0;
+}
+
+.selector-title {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.quantity-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.size-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background-color: transparent;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.size-btn:hover {
+  border-color: var(--primary-green);
+}
+
+.size-btn.active {
+  border-color: var(--primary-green);
+  background-color: var(--primary-green);
+  color: var(--white);
+}
+
+.action-section {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.count-selector {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--white);
+}
+
+.count-selector button {
+  width: 40px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark);
+}
+
+.count-selector button:hover {
+  color: var(--primary-green);
+  background-color: var(--secondary-beige);
+}
+
+.count-selector span {
+  width: 40px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.add-to-cart-lg {
+  flex-grow: 1;
+  height: 50px;
+  font-size: 1.1rem;
+}
+
+.add-to-cart-lg.added {
+  background-color: var(--primary-light);
+}
+
+.delivery-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  padding: 1rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+}
+
+.delivery-icon {
+  color: var(--accent-brown);
+}
+
+@media (max-width: 992px) {
+  .product-detail-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .product-gallery {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .features-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .action-section {
+    flex-direction: column;
+  }
+  
+  .add-to-cart-lg {
+    width: 100%;
+  }
+}
