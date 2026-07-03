@@ -32,25 +32,7 @@ const Contact = () => {
             </div>
           </div>
           
-          <div className="info-item">
-            <div className="info-icon"><Mail size={24} /></div>
-            <div>
-              <h3>Business Info</h3>
-              <p>
-                <strong>Sole Proprietorship</strong><br/>
-                Proprietor: Kamal Kumar<br/>
-                <span style={{fontSize: '0.85rem'}}>(MBA, MA, B.ed, CA- Inter, B.com)</span>
-              </p>
-            </div>
-          </div>
-          
-          <div className="info-item">
-            <div className="info-icon"><Clock size={24} /></div>
-            <div>
-              <h3>Working Hours</h3>
-              <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
-            </div>
-          </div>
+
         </div>
         
         <div className="contact-form-panel">
@@ -59,17 +41,17 @@ const Contact = () => {
             <div className="form-group-row">
               <div className="form-group">
                 <label>First Name</label>
-                <input type="text" required placeholder="John" />
+                <input type="text" required placeholder="First Name" />
               </div>
               <div className="form-group">
                 <label>Last Name</label>
-                <input type="text" required placeholder="Doe" />
+                <input type="text" required placeholder="Last Name" />
               </div>
             </div>
             
             <div className="form-group">
               <label>Email Address</label>
-              <input type="email" required placeholder="john@example.com" />
+              <input type="email" required placeholder="Email" />
             </div>
             
             <div className="form-group">

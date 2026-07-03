@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="container footer-container">
         <div className="footer-section brand-section">
           <Link to="/" className="footer-logo">
-            <span className="logo-text">Farm<span className="logo-amp">&</span>Future</span>
+            <span className="logo-text">Farm and Future</span>
           </Link>
           <p className="brand-description">
             Premium quality agricultural products directly from farms to your home. Dedicated to health, wellness, and purity.
@@ -51,17 +51,13 @@ const Footer = () => {
               <Phone size={18} className="contact-icon" />
               <span>+91 9992334438, 9992908205</span>
             </div>
-            <div className="contact-item" style={{alignItems: 'flex-start'}}>
-              <User size={18} className="contact-icon" />
-              <span>Proprietor: Kamal Kumar<br/><span style={{fontSize: '0.8rem', opacity: 0.8}}>(MBA, MA, B.ed, CA- Inter, B.com)</span></span>
-            </div>
           </div>
         </div>
       </div>
       
       <div className="footer-bottom">
         <div className="container">
-          <p>&copy; {new Date().getFullYear()} Farm & Future. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Farm and Future. All rights reserved.</p>
         </div>
       </div>
     </footer>

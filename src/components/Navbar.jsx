@@ -41,7 +41,7 @@ const Navbar = () => {
         {/* Logo */}
         <Link to="/" className="nav-logo">
           <img src="/logo.png" alt="Farm & Future logo" className="navbar-logo-img" />
-          <span className="logo-text">Farm<span className="logo-amp">&</span>Future</span>
+          <span className="logo-text">Farm and Future</span>
         </Link>
 
         {/* Navigation Links */}

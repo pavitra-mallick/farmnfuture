@@ -9,7 +9,7 @@ const HeroSection = () => {
       <div className="container hero-container">
         <div className="hero-content">
           <span className="hero-subtitle">100% Pure & Natural</span>
-          <h1 className="hero-title">Nourish Your Body, <br />Elevate Your Life</h1>
+          <h1 className="hero-title">From our Farms, <br />to Your Home</h1>
           <p className="hero-description">
             Discover our premium range of health-focused atta, crafted to support your wellness journey from our farms to your home.
           </p>

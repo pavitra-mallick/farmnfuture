@@ -13,9 +13,12 @@ const ProductDetail = () => {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
 
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
   useEffect(() => {
     const foundProduct = products.find(p => p.id === id);
     setProduct(foundProduct);
+    setCurrentImageIndex(0);
     window.scrollTo(0, 0);
   }, [id]);
 
@@ -42,8 +45,21 @@ const ProductDetail = () => {
           {/* Image Gallery */}
           <div className="product-gallery">
             <div className="main-image-container" style={{ backgroundColor: `${product.colorCode}20` }}>
-              <img src={product.image} alt={product.name} className="main-image" />
+              <img src={(product.images && product.images.length > 0) ? product.images[currentImageIndex] : product.image} alt={product.name} className="main-image" />
             </div>
+            {product.images && product.images.length > 1 && (
+              <div className="thumbnail-strip">
+                {product.images.map((img, idx) => (
+                  <button 
+                    key={idx} 
+                    className={`thumbnail-btn ${currentImageIndex === idx ? 'active' : ''}`}
+                    onClick={() => setCurrentImageIndex(idx)}
+                  >
+                    <img src={img} alt={`${product.name} thumbnail ${idx + 1}`} />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           
           {/* Product Info */}
@@ -70,6 +86,11 @@ const ProductDetail = () => {
             
             <div className="ideal-for">
               <strong>Ideal for:</strong> {product.idealFor}
+            </div>
+            
+            <div className="lab-tested-badge" style={{ marginTop: '1rem', color: 'var(--primary-green)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Check size={18} />
+              <span>100% lab tested products</span>
             </div>
             
             <hr className="divider" />
