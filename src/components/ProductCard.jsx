@@ -5,11 +5,12 @@ import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
-  const defaultQuantity = '1kg';
+  const defaultVariant = product.variants?.[0] || { weight: '2kg', price: 0 };
+  const defaultQuantity = defaultVariant.weight;
   
   const handleAddToCart = (e) => {
     e.preventDefault(); // Prevent navigating to product detail
-    addToCart(product, defaultQuantity, product.basePrice, 1);
+    addToCart(product, defaultQuantity, defaultVariant.price, 1);
   };
 
   return (
@@ -28,13 +29,7 @@ const ProductCard = ({ product }) => {
         <h3 className="product-name">{product.name}</h3>
         <p className="product-tagline">{product.tagline}</p>
         
-        <div className="product-bottom">
-          <div className="product-price">
-            <span className="currency">₹</span>
-            <span className="amount">{product.basePrice}</span>
-            <span className="unit">/ {defaultQuantity}</span>
-          </div>
-          
+        <div className="product-bottom" style={{ justifyContent: 'flex-end' }}>
           <button 
             className="add-to-cart-btn" 
             onClick={handleAddToCart}

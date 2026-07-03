@@ -14,8 +14,8 @@ const Footer = () => {
             Premium quality agricultural products directly from farms to your home. Dedicated to health, wellness, and purity.
           </p>
           <div className="social-links">
-            <a href="#" className="social-link-text">Facebook</a>
-            <a href="#" className="social-link-text">Instagram</a>
+            <a href="https://www.facebook.com/share/1EEEjdhaA2/" target="_blank" rel="noreferrer" className="social-link-text">Facebook</a>
+            <a href="https://www.instagram.com/farmnfuture?igsh=NmF6dGF3ZGRpNmY5" target="_blank" rel="noreferrer" className="social-link-text">Instagram</a>
             <a href="#" className="social-link-text">Twitter</a>
           </div>
         </div>

@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Check, Truck, ArrowLeft, Plus, Minus, ShoppingCart } from 'lucide-react';
-import { products, pricingTiers } from '../data/products';
+import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
 import './ProductDetail.css';
 
 const ProductDetail = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
-  const [selectedQuantity, setSelectedQuantity] = useState('1kg');
+  const [selectedQuantity, setSelectedQuantity] = useState('2kg');
   const [count, setCount] = useState(1);
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
@@ -26,7 +26,8 @@ const ProductDetail = () => {
     return <div className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>Loading...</div>;
   }
 
-  const currentPrice = (product.basePrice * pricingTiers[selectedQuantity]).toFixed(2);
+  const currentVariant = product.variants?.find(v => v.weight === selectedQuantity) || product.variants?.[0] || { price: 0 };
+  const currentPrice = currentVariant.price.toFixed(2);
 
   const handleAddToCart = () => {
     addToCart(product, selectedQuantity, parseFloat(currentPrice), count);
@@ -99,13 +100,13 @@ const ProductDetail = () => {
             <div className="selector-section">
               <h4 className="selector-title">Select Pack Size</h4>
               <div className="quantity-options">
-                {Object.keys(pricingTiers).map(size => (
+                {product.variants?.map(variant => (
                   <button 
-                    key={size}
-                    className={`size-btn ${selectedQuantity === size ? 'active' : ''}`}
-                    onClick={() => setSelectedQuantity(size)}
+                    key={variant.weight}
+                    className={`size-btn ${selectedQuantity === variant.weight ? 'active' : ''}`}
+                    onClick={() => setSelectedQuantity(variant.weight)}
                   >
-                    {size}
+                    {variant.weight}
                   </button>
                 ))}
               </div>
