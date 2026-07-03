@@ -2,10 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import { insforge } from '../lib/insforge';
+import { useEffect } from 'react';
 import './Checkout.css';
 
 const Checkout = () => {
   const { cartTotal, cartItems, clearCart } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [isSuccess, setIsSuccess] = useState(false);
   const [formData, setFormData] = useState({
@@ -25,16 +29,49 @@ const Checkout = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const shipping = cartTotal > 500 ? 0 : 50;
+  const total = cartTotal + shipping;
+
+  useEffect(() => {
+    if (!user && cartItems.length > 0) {
+      navigate('/auth', { state: { from: { pathname: '/checkout' } } });
+    }
+  }, [user, cartItems.length, navigate]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // In a real app, this would process the payment and send data to a backend
-    setIsSuccess(true);
-    clearCart();
+    if (!user) return;
     
-    // Redirect after 3 seconds
-    setTimeout(() => {
-      navigate('/');
-    }, 3000);
+    try {
+      const { error } = await insforge.database.from('orders').insert([{
+        user_id: user.id,
+        items: cartItems,
+        total: total,
+        contact_info: {
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          phone: formData.phone
+        },
+        shipping_address: {
+          address: formData.address,
+          city: formData.city,
+          state: formData.state,
+          zipCode: formData.zipCode
+        },
+        payment_method: formData.paymentMethod
+      }]);
+      
+      if (error) throw error;
+      
+      setIsSuccess(true);
+      clearCart();
+      setTimeout(() => {
+        navigate('/');
+      }, 3000);
+    } catch (err) {
+      alert("Failed to place order: " + err.message);
+    }
   };
 
   if (cartItems.length === 0 && !isSuccess) {
@@ -54,9 +91,6 @@ const Checkout = () => {
       </div>
     );
   }
-
-  const shipping = cartTotal > 500 ? 0 : 50;
-  const total = cartTotal + shipping;
 
   return (
     <div className="checkout-page">

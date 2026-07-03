@@ -2,12 +2,14 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart, Search, User, Menu, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { cartCount } = useCart();
+  const { user, signOut } = useAuth();
   
   const searchRef = useRef(null);
 
@@ -70,9 +72,22 @@ const Navbar = () => {
             )}
           </div>
           
-          <Link to="/auth" className="icon-btn">
-            <User size={20} />
-          </Link>
+          {user ? (
+            <div className="nav-user-menu" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 'bold' }}>{user.email?.split('@')[0] || 'User'}</span>
+              <Link to="/dashboard" className="icon-btn nav-avatar-link" title="Dashboard" style={{ border: 'none', background: 'transparent', padding: 0 }}>
+                <img 
+                  src={user.profile?.avatar_url || user.metadata?.avatar_url || user.metadata?.picture || `https://api.dicebear.com/8.x/avataaars/svg?seed=${user.email}`} 
+                  alt="User Avatar" 
+                  style={{ width: '28px', height: '28px', borderRadius: '50%', objectFit: 'cover', backgroundColor: '#e0e0e0' }} 
+                />
+              </Link>
+            </div>
+          ) : (
+            <Link to="/auth" className="icon-btn" title="Sign In">
+              <User size={20} />
+            </Link>
+          )}
           
           <Link to="/cart" className="icon-btn cart-icon-wrapper">
             <ShoppingCart size={20} />
